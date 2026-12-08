@@ -101,6 +101,9 @@
         if (cause == 'nid') {
           sphrase = 'Tu as fouillé trop longtemps. Elle était juste au-dessus.'
         }
+        if (cause == 'chrono') {
+          sphrase = 'Tu es resté figé. Elle, non.'
+        }
         if (cause == 'groupe') {
           sphrase = 'Vous étiez ensemble. Vous étiez trop lents.'
         }
@@ -368,26 +371,45 @@
       } // fin Fscene8
 
 
-      // SCENE 7 : LA SALLE DES VANNES
+      // SCENE 7 : LA SALLE DES VANNES (chronométrée : 10 secondes)
 
       let Fscene7 = function () {
 
         Fstop()
         Fplay('son7.wav')
 
-        let shtml = '<div>'
+        let temps = 10
+
+        let shtml = '<div id="idScene7">'
         shtml += '<h3>La salle des vannes</h3>'
         shtml += '<hr/>'
         shtml += '<center><img src="etape07.jpg" height="150"></center>'
         shtml += '<p>Une forme tombe du plafond. Longue, pâle, trop d’articulations. La Chose.</p>'
-        shtml += '<p>Elle se tourne vers Malik.</p>'
+        shtml += '<p>Elle se tourne vers Malik. Tu as 10 secondes.</p>'
         shtml += '<p>Objet en main : ' + arme + '</p>'
-        shtml += '<p>Que fais-tu ?</p>'
+        shtml += '<p id="idChrono" style="color:red">Temps restant : 10 s</p>'
         shtml += '</div>'
+
+        // chaque seconde, on enlève 1 au chrono
+        let oChrono = setInterval(function () {
+          temps += -1
+          $('#idChrono').text('Temps restant : ' + temps + ' s')
+
+          if (temps == 0) {
+            clearInterval(oChrono)
+            cause = 'chrono'
+
+            $('#idScene7').on('dialogclose', FfinMort)
+              .dialog('close').dialog('destroy').remove()
+          }
+        }, 1000)
 
         let oBouton = {
 
           'Frapper': function () {
+            clearInterval(oChrono)
+            score += temps * 5
+
             if (arme == 'machette') {
               blessee = true
               score += 30
@@ -414,11 +436,15 @@
           },
 
           'Courir vers la porte': function () {
+            clearInterval(oChrono)
+            score += temps * 5
+
             $(this).on('dialogclose', Fscene8)
               .dialog('close').dialog('destroy').remove()
           },
 
           'Plonger dans l’eau': function () {
+            clearInterval(oChrono)
             score += -10
 
             $(this).on('dialogclose', Fscene3)
