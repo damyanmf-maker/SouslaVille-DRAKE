@@ -48,12 +48,6 @@
         $('body').append(oAudio)
       }
 
-
-      // ======================================================
-      // FINS (chaque fin est une scène à part entière,
-      // plus aucune fenêtre créée à l'intérieur d'un bouton)
-      // ======================================================
-
       // FIN F5 : TU N'ES JAMAIS DESCENDU
 
       let FfinAbandon = function () {
@@ -91,7 +85,7 @@
       } // fin FfinAbandon
 
 
-      // FIN F4 : MORT (la phrase change selon la cause)
+      // FIN F4 : MORT 
 
       let FfinMort = function () {
 
@@ -181,14 +175,9 @@
 
       } // fin FfinSacrifice
 
+    
 
-      // ======================================================
-      // A FAIRE PAR L'EQUIPE : la scène 10 (Face à la Chose)
-      // et les fins F1 (Chose tuée, finF1_tuee.jpg)
-      // et F2 (échappé, finF2_echappe.jpg)
-      // ======================================================
-
-      // SCENE 10 : FACE A LA CHOSE (provisoire)
+      // SCENE 10 : FACE A LA CHOSE 
 
       let Fscene10 = function () {
 
@@ -371,26 +360,26 @@
       } // fin Fscene8
 
 
-      // SCENE 7 : LA SALLE DES VANNES (chronométrée : 10 secondes)
+      // SCENE 7 : LA SALLE DES VANNES (chronométrée : 30 sec)
 
       let Fscene7 = function () {
 
         Fstop()
         Fplay('son7.wav')
 
-        let temps = 10
+        let temps = 30
 
         let shtml = '<div id="idScene7">'
         shtml += '<h3>La salle des vannes</h3>'
         shtml += '<hr/>'
         shtml += '<center><img src="etape07.jpg" height="150"></center>'
         shtml += '<p>Une forme tombe du plafond. Longue, pâle, trop d’articulations. La Chose.</p>'
-        shtml += '<p>Elle se tourne vers Malik. Tu as 10 secondes.</p>'
+        shtml += '<p>Elle se tourne vers Malik. Tu as 30 secondes.</p>'
         shtml += '<p>Objet en main : ' + arme + '</p>'
         shtml += '<p id="idChrono" style="color:red">Temps restant : 10 s</p>'
         shtml += '</div>'
 
-        // chaque seconde, on enlève 1 au chrono
+        
         let oChrono = setInterval(function () {
           temps += -1
           $('#idChrono').text('Temps restant : ' + temps + ' s')
@@ -484,7 +473,7 @@
 
         let oBouton = {
 
-          // raccourci : saute les étapes 7, 8 et 9
+          
           'Ramper': function () {
             $(this).on('dialogclose', Fscene10)
               .dialog('close').dialog('destroy').remove()
