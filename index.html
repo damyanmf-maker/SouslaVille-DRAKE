@@ -21,7 +21,7 @@
 
 <body>
 
- 
+
   <div id="idObjets"></div>
 
 
@@ -288,7 +288,7 @@
         }
         else {
           if (reste == 'Inès') {
-            shtml += '<p>Inès est restée en bas. c\'est une héroïne.</p>'
+            shtml += '<p>Inès est restée en bas. C\'est une héroïne.</p>'
           }
           else {
             shtml += '<p>Malik est resté en bas, c\'est un héros.</p>'
@@ -334,6 +334,9 @@
         shtml += '<p>Au pied de l’échelle, Léo : blessé, mais vivant.</p>'
         shtml += '<p>Entre vous et lui, la Chose. Du gaz siffle d’un tuyau fendu.</p>'
         shtml += '<p>Objet en main : ' + arme + '</p>'
+        if (reste != '') {
+          shtml += '<p>' + reste + ' n’est plus avec toi : il a retenu la Chose.</p>'
+        }
         shtml += '</div>'
 
         let oBouton = {
@@ -400,6 +403,7 @@
         shtml += '<hr/>'
         shtml += '<center><img src="etape09.jpg" height="150"></center>'
         shtml += '<p>La porte ne cèdera pas à temps.</p>'
+        shtml += '<p>Tu n’as pas réussi à l\'ouvrir : mauvais code, ou pas de carte.</p>'
         shtml += '<p>Au plafond, une trappe à manivelle : il faut trente secondes pour l’ouvrir.</p>'
         shtml += '<p>Quelqu’un doit retenir la Chose.</p>'
         shtml += '<p>Qui reste en arrière ?</p>'
@@ -942,14 +946,14 @@
 
       let Fscene0 = function () {
 
-        
+
         score = 0
         arme = 'aucune'
         carte = false
         blessee = false
         amis = 2
         cause = ''
-        reste =''
+        reste = ''
 
         Fstop()
 
