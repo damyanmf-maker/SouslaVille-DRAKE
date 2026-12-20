@@ -37,6 +37,7 @@
       let blessee = false
       let amis = 2
       let cause = ''
+      let reste = ''
 
       // Fobjets : met à jour le panneau d'objets (arme + carte)
       let Fobjets = function () {
@@ -211,21 +212,40 @@
 
       } // fin FfinSacrifice
 
-    
+      // DÉBUT FInVictoire : totu le monde survit 
 
-      // SCENE 10 : FACE A LA CHOSE 
-
-      let Fscene10 = function () {
+      let FfinVictoire = function () {
 
         Fstop()
-        Fplay('son10.wav')
+        score += 200
+        score += amis * 50
 
         let shtml = '<div>'
-        shtml += '<h3>Face à la Chose</h3>'
+        shtml += '<h3>Victoire</h3>'
         shtml += '<hr/>'
-        shtml += '<center><img src="etape10.jpg" height="150"></center>'
-        shtml += '<p>Scène finale à écrire.</p>'
-        shtml += '<p>Score actuel : ' + score + ' points</p>'
+        shtml += '<center><img src="finF1_tuee.jpg" height="150"></center>'
+
+        if (arme == 'fusée') {
+          shtml += '<p>' + nom + ', tu lances la fusée dans le gaz. Le tunnel s’embrase, la Chose avec.</p>'
+        }
+        else {
+          shtml += '<p>' + nom + ', elle boite encore de sa blessure. Ton arme finit le travail.</p>'
+        }
+
+        shtml += '<p>Tu remontes Léo à la surface il est sauvé.</p>'
+
+        if (amis == 2) {
+        shtml += '<p>Inès et Malik remontent derrière vous.</p>'
+        }
+        else {
+          if (reste == 'Inès') {
+        shtml += '<p>Inès est restée en bas, en sacrifice, elle devient une héroine</p>'
+          }
+          else {
+        shtml += '<p>Malik est resté en bas, en sacrifice , il devient un héros.</p>'
+          }
+        }
+        shtml += '<p>Score : ' + score + ' points</p>'
         shtml += '</div>'
 
         let oBouton = {
@@ -240,6 +260,113 @@
 
         let oOption = {
           buttons: oBouton,
+          title: 'Fin - Tu as tué la Chose',
+          width: 540,
+          show: {effect: 'blind'}
+        }
+
+        $(shtml).dialog(oOption)
+
+      } // fin FfinVictoire 
+
+      // DÉBUT Finéchappe : Tu t'es échappé 
+
+      let FfinEchappe = function () {
+
+        Fstop()
+        score += 100
+        score += amis * 50
+
+        let shtml = '<div>'
+        shtml += '<h3>Échappés</h3>'
+        shtml += '<hr/>'
+        shtml += '<center><img src="finF2_echappe.jpg" height="150"></center>'
+        shtml += '<p>' + nom + ', tu hisses Léo dehors et refermes la plaque sur ses griffes.</p>'
+        shtml += '<p>Vous êtes vivants. En bas, elle attend.</p>'
+        shtml += '<p>Score : ' + score + ' points</p>'
+        shtml += '</div>'
+
+
+        let oBouton = {
+          'Recommencer': function () {
+            $(this).on('dialogclose', Fscene0)
+              .dialog('close').dialog('destroy').remove()
+          },
+          'Fin': function () {
+            $(this).dialog('close').dialog('destroy').remove()
+          }
+        }
+
+        let oOption = {
+          buttons: oBouton,
+          title: 'Fin - Tu t/es échappé',
+          width: 540,
+          show: {effect: 'blind'}
+        }
+
+        $(shtml).dialog(oOption)
+
+      } // fin FfinÉchappé
+
+      //DÉBUT SCENE 10 : FACE A LA CHOSE 
+
+      let Fscene10 = function () {
+
+        Fstop()
+        Fplay('son10.wav')
+
+        let shtml = '<div>'
+        shtml += '<h3>Face à la Chose</h3>'
+        shtml += '<hr/>'
+        shtml += '<center><img src="etape10.jpg" height="150"></center>'
+        shtml += '<p>Le dernier tunnel finit sur une échelle vers la surface.</p>'
+        shtml += '<p>Au pied de l’échelle, Léo : blessé, mais vivant.</p>'
+        shtml += '<p>Entre vous et lui, la Chose. Du gaz siffle d’un tuyau fendu.</p>'
+        shtml += '<p>Objet en main : ' + arme + '</p>'
+        shtml += '</div>'
+
+        let oBouton = {
+        'Fuir avec Léo': function () {
+            $(this).on('dialogclose', FfinEchappe)
+              .dialog('close').dialog('destroy').remove()
+          },
+
+          'Affronter la Chose': function () {
+
+            let gagne = false
+
+            if (arme == 'fusée') {
+              gagne = true
+            }
+            if (arme == 'machette') {
+              if (blessee == true) {
+                gagne = true
+              }
+            }
+
+            if (gagne == true) {
+              $(this).on('dialogclose', FfinVictoire)
+                .dialog('close').dialog('destroy').remove()
+            }
+            else {
+              cause = 'combat'
+
+              $(this).on('dialogclose', FfinMort)
+                .dialog('close').dialog('destroy').remove()
+            }
+          },
+
+          'Faire le mort': function () {
+            cause = 'cachette'
+
+            $(this).on('dialogclose', FfinMort)
+              .dialog('close').dialog('destroy').remove()
+          }
+
+        }
+
+        let oOption = {
+          buttons: oBouton,
           title: 'Étape 10 - Face à la Chose',
           width: 540,
           show: {effect: 'blind'}
@@ -250,7 +377,7 @@
       } // fin Fscene10
 
 
-      // SCENE 9 : IL FAUT UN APPAT
+      //DÉBUT SCENE 9 : IL FAUT UN APPAT
 
       let Fscene9 = function () {
 
@@ -272,6 +399,7 @@
           'Inès reste derrière': function () {
             amis += -1
             score += -50
+            reste = 'Inès'
 
             $(this).on('dialogclose', Fscene10)
               .dialog('close').dialog('destroy').remove()
@@ -280,6 +408,7 @@
           'Malik reste derrière': function () {
             amis += -1
             score += -50
+            reste = 'Malik'
 
             $(this).on('dialogclose', Fscene10)
               .dialog('close').dialog('destroy').remove()
@@ -319,7 +448,7 @@
       } // fin Fscene9
 
 
-      // SCENE 8 : LA PORTE BLINDEE
+      //DÉBUT SCENE 8 : LA PORTE BLINDEE
 
       let Fscene8 = function () {
 
@@ -396,7 +525,7 @@
       } // fin Fscene8
 
 
-      // SCENE 7 : LA SALLE DES VANNES (chronométrée : 30 sec)
+      //DÉBUT SCENE 7 : LA SALLE DES VANNES (chronométrée : 30 sec)
 
       let Fscene7 = function () {
 
@@ -416,13 +545,15 @@
         shtml += '<p id="idChrono" style="color:red">Temps restant : ' + temps + ' s</p>'
         shtml += '</div>'
 
-        
-        let oChrono = setInterval(function () {
+
+        let oChrono = setTimeout(function () {
           temps += -1
           $('#idChrono').text('Temps restant : ' + temps + ' s')
 
+          if (temps == 0) {
+            clearTimeout(oChrono)
           if (temps <= 0) {
-            clearInterval(oChrono)
+            clearTimeout(oChrono)
             cause = 'chrono'
 
             $('#idScene7').on('dialogclose', FfinMort)
@@ -491,7 +622,7 @@
       } // fin Fscene7
 
 
-      // SCENE 6 : LE CONDUIT (raccourci)
+      //DÉBUT SCENE 6 : LE CONDUIT (raccourci)
 
       let Fscene6 = function () {
 
@@ -510,7 +641,7 @@
 
         let oBouton = {
 
-          
+
           'Ramper': function () {
             $(this).on('dialogclose', Fscene10)
               .dialog('close').dialog('destroy').remove()
@@ -535,7 +666,7 @@
       } // fin Fscene6
 
 
-      // SCENE 5 : LE NID
+      // DÉBUT SCENE 5 : LE NID
 
       let Fscene5 = function () {
 
@@ -587,7 +718,7 @@
       } // fin Fscene5
 
 
-      // SCENE 4 : LE COLLECTEUR
+      // DÉBUT SCENE 4 : LE COLLECTEUR
 
       let Fscene4 = function () {
 
@@ -638,7 +769,7 @@
       } // fin Fscene4
 
 
-      // SCENE 3 : LES TROIS TUNNELS
+      // DÉBUT SCENE 3 : LES TROIS TUNNELS
 
       let Fscene3 = function () {
 
@@ -689,7 +820,7 @@
       } // fin Fscene3
 
 
-      // SCENE 2 : LE LOCAL TECHNIQUE
+      // DÉBUT SCENE 2 : LE LOCAL TECHNIQUE
 
       let Fscene2 = function () {
 
@@ -752,7 +883,7 @@
       } // fin Fscene2
 
 
-      // SCENE 1 : LA PLAQUE D'EGOUT
+      // DÉBUT SCENE 1 : LA PLAQUE D'EGOUT
 
       let Fscene1 = function () {
 
@@ -797,7 +928,7 @@
       } // fin Fscene1
 
 
-      // SCENE 0 : PRENOM DU JOUEUR
+      // DÉBUT SCENE 0 : PRENOM DU JOUEUR
 
       let Fscene0 = function () {
 
@@ -810,7 +941,7 @@
         cause = ''
 
         Fstop()
-  
+
         let shtml = '<div>'
         shtml += '<h3>Bienvenue dans Sous la ville !</h3>'
         shtml += '<hr/>'
@@ -838,6 +969,7 @@
               blessee = false
               amis = 2
               cause = ''
+              reste = ''
 
               // musique lancée au clic (blocage de l'autoplay)
               Fmusique()
@@ -863,7 +995,7 @@
       } // fin Fscene0
 
 
-    
+
 
       Fscene0()
 
