@@ -21,7 +21,7 @@
 
 <body>
 
-  <!-- panneau d'objets (Personne 2) -->
+ 
   <div id="idObjets"></div>
 
 
@@ -39,7 +39,7 @@
       let cause = ''
       let reste = ''
 
-      // Fobjets : met à jour le panneau d'objets (arme + carte)
+      // Fobjets : panneau d'objet 
       let Fobjets = function () {
         let shtml = '<h5>Objets</h5>'
         if (arme == 'machette') {
@@ -75,7 +75,7 @@
       }
 
 
-      // Fmusique : musique de fond en boucle (une seule instance)
+      // Fmusique : musique de fond en boucle 
       let Fmusique = function () {
         if ($('#idMusique').length == 0) {
           let oMusique = $('<audio id="idMusique" loop><source src="musique_fond.wav"></audio>')
