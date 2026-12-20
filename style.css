@@ -20,11 +20,6 @@ body{
   color: #ddd;
   border-radius: 6px;
   text-align: center;
-  z-index: 50;
-}
-
-#idObjets h5 {
-  margin: 0 0 8px 0;
 }
 
 #idObjets p {

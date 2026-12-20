@@ -39,20 +39,20 @@
       let cause = ''
       let reste = ''
 
-      // Fobjets : panneau d'objet 
+      // Fobjets
       let Fobjets = function () {
         let shtml = '<h5>Objets</h5>'
         if (arme == 'machette') {
-          shtml += '<img src="objet_machette.jpg" alt="Machette" title="Machette">'
+          shtml += '<img src="objet_machette.jpg">'
         }
         if (arme == 'fusée') {
-          shtml += '<img src="objet_fusee.jpg" alt="Fusée" title="Fusée">'
+          shtml += '<img src="objet_fusee.jpg">'
         }
         if (arme == 'pied-de-biche') {
-          shtml += '<img src="objet_pied_de_biche.jpg" alt="Pied-de-biche" title="Pied-de-biche">'
+          shtml += '<img src="objet_pied_de_biche.jpg">'
         }
         if (carte == true) {
-          shtml += '<img src="objet_carte.jpg" alt="Carte magnétique" title="Carte magnétique">'
+          shtml += '<img src="objet_carte.jpg">'
         }
         if (shtml == '<h5>Objets</h5>') {
           shtml += '<p>Aucun objet</p>'
@@ -61,27 +61,29 @@
       }
 
 
-      // Fstop : arrête les sons de scène (pas la musique de fond)
+      // Fstop
       let Fstop = function () {
         $('audio.son').remove()
         Fobjets()
       }
 
 
-      // Fplay : joue un son de scène
+      // Fplay
       let Fplay = function (Pfile) {
         let oAudio = $('<audio class="son" autoplay><source src="' + Pfile + '"></audio>')
         $('body').append(oAudio)
       }
 
 
-      // Fmusique : musique de fond en boucle 
+      // Fmusique
       let Fmusique = function () {
         if ($('#idMusique').length == 0) {
-         let oMusique = $('<audio id="idMusique" autoplay loop><source src="musique_fond.wav"></audio>')
+          let oMusique = $('<audio id="idMusique" autoplay loop><source src="musique_fond.wav"></audio>')
           $('body').append(oMusique)
           oMusique[0].volume = 0.3
+        }
       }
+
 
       // FIN F5 : TU N'ES JAMAIS DESCENDU
 
@@ -289,7 +291,7 @@
             shtml += '<p>Inès est restée en bas. c\'est une héroïne.</p>'
           }
           else {
-            shtml += '<p>Malik est resté en bas, c\'est un héros'.</p>'
+            shtml += '<p>Malik est resté en bas, c\'est un héros.</p>'
           }
         }
         shtml += '<p>Score : ' + score + ' points</p>'
@@ -507,7 +509,9 @@
               .dialog('close').dialog('destroy').remove()
           }
 
-        }  if (arme == 'pied-de-biche') {
+        }
+
+        if (arme == 'pied-de-biche') {
           oBouton['Forcer la porte'] = function () {
             score += 30
 
@@ -535,7 +539,6 @@
         Fstop()
         Fplay('son7.wav')
 
-        // une seule variable pour le texte et le compte à rebours
         let temps = 30
 
         let shtml = '<div id="idScene7">'
@@ -979,7 +982,6 @@
               cause = ''
               reste = ''
 
-              /
               Fmusique()
 
               $(this).on('dialogclose', Fscene1)
