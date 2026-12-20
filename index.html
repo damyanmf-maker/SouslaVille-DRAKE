@@ -232,17 +232,17 @@
           shtml += '<p>' + nom + ', elle boite encore de sa blessure. Ton arme finit le travail.</p>'
         }
 
-        shtml += '<p>Tu remontes Léo à la surface il est sauvé.</p>'
+        shtml += '<p>Tu remontes Léo à la surface : il est sauvé.</p>'
 
         if (amis == 2) {
           shtml += '<p>Inès et Malik remontent derrière vous.</p>'
         }
         else {
           if (reste == 'Inès') {
-            shtml += '<p>Inès est restée en bas, en sacrifice, elle devient une héroine</p>'
+            shtml += '<p>Inès est restée en bas, en sacrifice : elle devient une héroïne</p>'
           }
           else {
-            shtml += '<p>Malik est resté en bas, en sacrifice , il devient un héros.</p>'
+            shtml += '<p>Malik est resté en bas, en sacrifice : il devient un héros.</p>'
           }
         }
         shtml += '<p>Score : ' + score + ' points</p>'
@@ -335,7 +335,7 @@
         shtml += '<p>Entre vous et lui, la Chose. Du gaz siffle d’un tuyau fendu.</p>'
         shtml += '<p>Objet en main : ' + arme + '</p>'
         if (reste != '') {
-          shtml += '<p>' + reste + ' n’est plus avec toi : il a retenu la Chose.</p>'
+          shtml += '<p>' + reste + ' est resté(e) en arrière pour retenir la Chose .</p>'
         }
         shtml += '</div>'
 
@@ -402,8 +402,8 @@
         shtml += '<h3>Il faut un appât</h3>'
         shtml += '<hr/>'
         shtml += '<center><img src="etape09.jpg" height="150"></center>'
+        shtml += '<p>u n’as pas réussi à ouvrir la porte : mauvais code, pas de carte, ou aucune autre issue.</p>'
         shtml += '<p>La porte ne cèdera pas à temps.</p>'
-        shtml += '<p>Tu n’as pas réussi à l\'ouvrir : mauvais code, ou pas de carte.</p>'
         shtml += '<p>Au plafond, une trappe à manivelle : il faut trente secondes pour l’ouvrir.</p>'
         shtml += '<p>Quelqu’un doit retenir la Chose.</p>'
         shtml += '<p>Qui reste en arrière ?</p>'
@@ -960,7 +960,7 @@
         let shtml = '<div>'
         shtml += '<h3>Bienvenue dans Sous la ville !</h3>'
         shtml += '<hr/>'
-        shtml += '<center><img src="égout.jpg" height="150"></center>'
+        shtml += '<center><img src="egout.jpg" height="150"></center>'
         shtml += '<p>Léo a disparu sous la ville.</p>'
         shtml += '<p>Entre ton prénom pour commencer :</p>'
         shtml += '<input type="text" id="idNom" placeholder="Ton prénom">'
