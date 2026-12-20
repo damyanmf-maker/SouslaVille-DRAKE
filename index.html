@@ -288,7 +288,7 @@
         }
         else {
           if (reste == 'Inès') {
-            shtml += '<p>Inès est restée en bas. c\'est une héroine.</p>'
+            shtml += '<p>Inès est restée en bas. c\'est une héroïne.</p>'
           }
           else {
             shtml += '<p>Malik est resté en bas, c\'est un héros'.</p>'
@@ -947,13 +947,14 @@
 
       let Fscene0 = function () {
 
-        // remise à zéro (aussi au clic sur « Recommencer »)
+        
         score = 0
         arme = 'aucune'
         carte = false
         blessee = false
         amis = 2
         cause = ''
+        reste =''
 
         Fstop()
 
@@ -986,7 +987,7 @@
               cause = ''
               reste = ''
 
-              // musique lancée au clic (blocage de l'autoplay)
+              /
               Fmusique()
 
               $(this).on('dialogclose', Fscene1)
