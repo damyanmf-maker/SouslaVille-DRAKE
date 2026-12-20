@@ -78,11 +78,9 @@
       // Fmusique : musique de fond en boucle 
       let Fmusique = function () {
         if ($('#idMusique').length == 0) {
-          let oMusique = $('<audio id="idMusique" loop><source src="musique_fond.wav"></audio>')
+         let oMusique = $('<audio id="idMusique" autoplay loop><source src="musique_fond.wav"></audio>')
           $('body').append(oMusique)
           oMusique[0].volume = 0.3
-          oMusique[0].play().catch(function () { })
-        }
       }
 
       // FIN F5 : TU N'ES JAMAIS DESCENDU
@@ -480,7 +478,7 @@
 
           'Valider le code': function () {
 
-            let scode = $('#idCode').val().trim()
+            let scode = $('#idCode').val()
 
             // le code 1987 ne marche que si on a la carte de Léo
             if (carte == true) {
@@ -504,24 +502,18 @@
 
           },
 
-          'Forcer la porte': function () {
-            if (arme == 'pied-de-biche') {
-              score += 30
-
-              $(this).on('dialogclose', Fscene10)
-                .dialog('close').dialog('destroy').remove()
-            }
-            else {
-              $(this).on('dialogclose', Fscene9)
-                .dialog('close').dialog('destroy').remove()
-            }
-          },
-
           'Chercher une autre sortie': function () {
             $(this).on('dialogclose', Fscene9)
               .dialog('close').dialog('destroy').remove()
           }
 
+        }  if (arme == 'pied-de-biche') {
+          oBouton['Forcer la porte'] = function () {
+            score += 30
+
+            $(this).on('dialogclose', Fscene10)
+              .dialog('close').dialog('destroy').remove()
+          }
         }
 
         let oOption = {
@@ -972,7 +964,7 @@
 
           'Commencer': function () {
 
-            nom = $('#idNom').val().trim()
+            nom = $('#idNom').val()
 
             if (nom == '') {
               $('#idErreur').text('Entre ton prénom !')
