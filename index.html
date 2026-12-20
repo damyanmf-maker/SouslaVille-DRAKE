@@ -25,6 +25,7 @@
 
 
   <div id="idObjets"></div>
+  <div id="idScore"></div>
 
 
   <script>
@@ -59,10 +60,10 @@
         if (shtml == '<h5>Objets</h5>') {
           shtml += '<p>Aucun objet</p>'
         }
+        
         $('#idObjets').html(shtml)
-        shtml += '<h5>Score : ' + score + '</h5>'
-        $('#idObjets').html(shtml)
-      }
+        $('#idScore').html('<h5>Score : ' + score + '</h5>')
+        
 
 
       // Fstop

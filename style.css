@@ -10,7 +10,7 @@ body{
 }
 
 
-#idObjets {
+#idObjets, #idScore {
   position: fixed;
   top: 10px;
   left: 10px;
@@ -34,4 +34,9 @@ body{
   display: block;
   margin: 0 auto 8px auto;
   border: 1px solid #555;
+}
+
+#idScore {
+  left: auto;
+  right: 10px;
 }
