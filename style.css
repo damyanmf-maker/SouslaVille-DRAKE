@@ -9,3 +9,35 @@ body{
   background-repeat: no-repeat;
 }
 
+
+/* panneau d'objets (Personne 2) */
+#idObjets {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  width: 140px;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #ddd;
+  border-radius: 6px;
+  text-align: center;
+  z-index: 50;
+}
+
+#idObjets h5 {
+  margin: 0 0 8px 0;
+}
+
+#idObjets p {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+#idObjets img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 8px auto;
+  border: 1px solid #555;
+}

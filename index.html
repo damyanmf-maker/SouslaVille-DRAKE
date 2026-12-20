@@ -21,6 +21,8 @@
 
 <body>
 
+  <!-- panneau d'objets (Personne 2) -->
+  <div id="idObjets"></div>
 
 
   <script>
@@ -36,16 +38,50 @@
       let amis = 2
       let cause = ''
 
-      // Fstop
-      let Fstop = function () {
-        $('audio').remove()
+      // Fobjets : met à jour le panneau d'objets (arme + carte)
+      let Fobjets = function () {
+        let shtml = '<h5>Objets</h5>'
+        if (arme == 'machette') {
+          shtml += '<img src="objet_machette.jpg" alt="Machette" title="Machette">'
+        }
+        if (arme == 'fusée') {
+          shtml += '<img src="objet_fusee.jpg" alt="Fusée" title="Fusée">'
+        }
+        if (arme == 'pied-de-biche') {
+          shtml += '<img src="objet_pied_de_biche.jpg" alt="Pied-de-biche" title="Pied-de-biche">'
+        }
+        if (carte == true) {
+          shtml += '<img src="objet_carte.jpg" alt="Carte magnétique" title="Carte magnétique">'
+        }
+        if (shtml == '<h5>Objets</h5>') {
+          shtml += '<p>Aucun objet</p>'
+        }
+        $('#idObjets').html(shtml)
       }
 
 
-      // Fplay
+      // Fstop : arrête les sons de scène (pas la musique de fond)
+      let Fstop = function () {
+        $('audio.son').remove()
+        Fobjets()
+      }
+
+
+      // Fplay : joue un son de scène
       let Fplay = function (Pfile) {
-        let oAudio = $('<audio autoplay><source src="' + Pfile + '"></audio>')
+        let oAudio = $('<audio class="son" autoplay><source src="' + Pfile + '"></audio>')
         $('body').append(oAudio)
+      }
+
+
+      // Fmusique : musique de fond en boucle (une seule instance)
+      let Fmusique = function () {
+        if ($('#idMusique').length == 0) {
+          let oMusique = $('<audio id="idMusique" loop><source src="musique_fond.wav"></audio>')
+          $('body').append(oMusique)
+          oMusique[0].volume = 0.3
+          oMusique[0].play().catch(function () {})
+        }
       }
 
       // FIN F5 : TU N'ES JAMAIS DESCENDU
@@ -367,6 +403,7 @@
         Fstop()
         Fplay('son7.wav')
 
+        // une seule variable pour le texte et le compte à rebours
         let temps = 30
 
         let shtml = '<div id="idScene7">'
@@ -374,9 +411,9 @@
         shtml += '<hr/>'
         shtml += '<center><img src="etape07.jpg" height="150"></center>'
         shtml += '<p>Une forme tombe du plafond. Longue, pâle, trop d’articulations. La Chose.</p>'
-        shtml += '<p>Elle se tourne vers Malik. Tu as 30 secondes.</p>'
+        shtml += '<p>Elle se tourne vers Malik. Tu as ' + temps + ' secondes.</p>'
         shtml += '<p>Objet en main : ' + arme + '</p>'
-        shtml += '<p id="idChrono" style="color:red">Temps restant : 10 s</p>'
+        shtml += '<p id="idChrono" style="color:red">Temps restant : ' + temps + ' s</p>'
         shtml += '</div>'
 
         
@@ -384,7 +421,7 @@
           temps += -1
           $('#idChrono').text('Temps restant : ' + temps + ' s')
 
-          if (temps == 0) {
+          if (temps <= 0) {
             clearInterval(oChrono)
             cause = 'chrono'
 
@@ -720,7 +757,7 @@
       let Fscene1 = function () {
 
         Fstop()
-        Fplay('son0.wav')
+        Fplay('son1.wav')
         let shtml = '<div>'
         shtml += '<h3>La plaque d’égout</h3>'
         shtml += '<hr/>'
@@ -764,6 +801,14 @@
 
       let Fscene0 = function () {
 
+        // remise à zéro (aussi au clic sur « Recommencer »)
+        score = 0
+        arme = 'aucune'
+        carte = false
+        blessee = false
+        amis = 2
+        cause = ''
+
         Fstop()
   
         let shtml = '<div>'
@@ -793,6 +838,9 @@
               blessee = false
               amis = 2
               cause = ''
+
+              // musique lancée au clic (blocage de l'autoplay)
+              Fmusique()
 
               $(this).on('dialogclose', Fscene1)
                 .dialog('close').dialog('destroy').remove()
