@@ -81,7 +81,7 @@
           let oMusique = $('<audio id="idMusique" loop><source src="musique_fond.wav"></audio>')
           $('body').append(oMusique)
           oMusique[0].volume = 0.3
-          oMusique[0].play().catch(function () {})
+          oMusique[0].play().catch(function () { })
         }
       }
 
@@ -235,14 +235,14 @@
         shtml += '<p>Tu remontes Léo à la surface il est sauvé.</p>'
 
         if (amis == 2) {
-        shtml += '<p>Inès et Malik remontent derrière vous.</p>'
+          shtml += '<p>Inès et Malik remontent derrière vous.</p>'
         }
         else {
           if (reste == 'Inès') {
-        shtml += '<p>Inès est restée en bas, en sacrifice, elle devient une héroine</p>'
+            shtml += '<p>Inès est restée en bas, en sacrifice, elle devient une héroine</p>'
           }
           else {
-        shtml += '<p>Malik est resté en bas, en sacrifice , il devient un héros.</p>'
+            shtml += '<p>Malik est resté en bas, en sacrifice , il devient un héros.</p>'
           }
         }
         shtml += '<p>Score : ' + score + ' points</p>'
@@ -283,6 +283,17 @@
         shtml += '<center><img src="finF2_echappe.jpg" height="150"></center>'
         shtml += '<p>' + nom + ', tu hisses Léo dehors et refermes la plaque sur ses griffes.</p>'
         shtml += '<p>Vous êtes vivants. En bas, elle attend.</p>'
+        if (amis == 2) {
+          shtml += '<p>Inès et Malik remontent derrière vous.</p>'
+        }
+        else {
+          if (reste == 'Inès') {
+            shtml += '<p>Inès est restée en bas. c\'est une héroine.</p>'
+          }
+          else {
+            shtml += '<p>Malik est resté en bas, c\'est un héros'.</p>'
+          }
+        }
         shtml += '<p>Score : ' + score + ' points</p>'
         shtml += '</div>'
 
@@ -299,7 +310,7 @@
 
         let oOption = {
           buttons: oBouton,
-          title: 'Fin - Tu t/es échappé',
+          title: 'Fin - Tu t\'es échappé',
           width: 540,
           show: {effect: 'blind'}
         }
@@ -326,7 +337,7 @@
         shtml += '</div>'
 
         let oBouton = {
-        'Fuir avec Léo': function () {
+          'Fuir avec Léo': function () {
             $(this).on('dialogclose', FfinEchappe)
               .dialog('close').dialog('destroy').remove()
           },
@@ -546,7 +557,7 @@
         shtml += '</div>'
 
 
-               let oChrono = ''
+        let oChrono = ''
 
         let Fchrono = function () {
           temps += -1
@@ -605,7 +616,7 @@
           },
 
           'Plonger dans l’eau': function () {
-           clearTimeout(oChrono)
+            clearTimeout(oChrono)
             score += -10
 
             $(this).on('dialogclose', Fscene3)
