@@ -2,7 +2,7 @@ html {
   height: 100%;
   width: 100%;
 }
-/* après */
+
 body{
   background-image:url('Fond java.jpeg');
   background-size:cover;
@@ -10,7 +10,6 @@ body{
 }
 
 
-/* panneau d'objets (Personne 2) */
 #idObjets {
   position: fixed;
   top: 10px;

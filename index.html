@@ -546,25 +546,29 @@
         shtml += '</div>'
 
 
-        let oChrono = setTimeout(function () {
+               let oChrono = ''
+
+        let Fchrono = function () {
           temps += -1
-          $('#idChrono').text('Temps restant : ' + temps + ' s')
+          $('#idChrono').html('Temps restant : ' + temps + ' s')
 
           if (temps == 0) {
-            clearTimeout(oChrono)
-          if (temps <= 0) {
-            clearTimeout(oChrono)
             cause = 'chrono'
 
             $('#idScene7').on('dialogclose', FfinMort)
               .dialog('close').dialog('destroy').remove()
-          
-         1000)} 
+          }
+          else {
+            oChrono = setTimeout(Fchrono, 1000)
+          }
+        }
+
+        oChrono = setTimeout(Fchrono, 1000)
 
         let oBouton = {
 
           'Frapper': function () {
-            clearInterval(oChrono)
+            clearTimeout(oChrono)
             score += temps * 5
 
             if (arme == 'machette') {
@@ -593,7 +597,7 @@
           },
 
           'Courir vers la porte': function () {
-            clearInterval(oChrono)
+            clearTimeout(oChrono)
             score += temps * 5
 
             $(this).on('dialogclose', Fscene8)
@@ -601,7 +605,7 @@
           },
 
           'Plonger dans l’eau': function () {
-            clearInterval(oChrono)
+           clearTimeout(oChrono)
             score += -10
 
             $(this).on('dialogclose', Fscene3)
