@@ -213,7 +213,7 @@
 
       } // fin FfinSacrifice
 
-      // DÉBUT FInVictoire : totu le monde survit 
+      // DÉBUT FInVictoire : Tu as tué la Chose 
 
       let FfinVictoire = function () {
 
@@ -240,7 +240,7 @@
         }
         else {
           if (reste == 'Inès') {
-            shtml += '<p>Inès est restée en bas, en sacrifice : elle devient une héroïne</p>'
+            shtml += '<p>Inès est restée en bas, en sacrifice : elle devient une héroïne.</p>'
           }
           else {
             shtml += '<p>Malik est resté en bas, en sacrifice : il devient un héros.</p>'
@@ -270,7 +270,7 @@
 
       } // fin FfinVictoire 
 
-      // DÉBUT Finéchappe : Tu t'es échappé 
+      // DÉBUT FinEchappe : Tu t'es échappé 
 
       let FfinEchappe = function () {
 
@@ -403,7 +403,7 @@
         shtml += '<h3>Il faut un appât</h3>'
         shtml += '<hr/>'
         shtml += '<center><img src="etape09.jpg" height="150"></center>'
-        shtml += '<p>u n’as pas réussi à ouvrir la porte : mauvais code, pas de carte, ou aucune autre issue.</p>'
+        shtml += '<p>Tu n’as pas réussi à ouvrir la porte : mauvais code, pas de carte, ou aucune autre issue.</p>'
         shtml += '<p>La porte ne cèdera pas à temps.</p>'
         shtml += '<p>Au plafond, une trappe à manivelle : il faut trente secondes pour l’ouvrir.</p>'
         shtml += '<p>Quelqu’un doit retenir la Chose.</p>'
@@ -978,14 +978,6 @@
               $('#idErreur').text('Entre ton prénom !')
             }
             else {
-
-              score = 0
-              arme = 'aucune'
-              carte = false
-              blessee = false
-              amis = 2
-              cause = ''
-              reste = ''
 
               Fmusique()
 
